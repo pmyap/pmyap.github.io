@@ -33,14 +33,14 @@
     })();
   </script>
 
-  <link rel="stylesheet" href="./styles.css?v=5">
+  <link rel="stylesheet" href="./styles.css?v=6">
 </head>
-<body>
+<body id="top">
   <canvas id="seasonal-canvas" class="seasonal-canvas" aria-hidden="true"></canvas>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <!-- Sticky Navigation -->
-  <header class="site-header" id="top">
+  <header class="site-header">
     <div class="container header-inner">
       <a href="#top" class="brand" aria-label="Yap Poh Ming — Back to top">
         <span class="brand-mark" aria-hidden="true">PM</span>
@@ -159,6 +159,9 @@
   </header>
 
   <main id="main-content">
+    <!-- Festive Garland / Seasonal Decor Overlay (auto-populated per Malaysia season) -->
+    <div class="seasonal-decor" id="seasonal-decor" aria-hidden="true" hidden></div>
+
     <!-- Hero Section -->
     <section class="hero section" aria-labelledby="hero-heading">
       <div class="container hero-grid">
@@ -168,10 +171,10 @@
               <span class="status-dot" aria-hidden="true"></span>
               Kuala Lumpur &amp; Selangor, Malaysia
             </p>
-            <span class="season-pill" id="season-pill" hidden>
+            <button type="button" class="season-pill" id="season-pill" title="Click for festive celebration!" hidden>
               <span class="season-pill-glyph" id="season-pill-glyph" aria-hidden="true"></span>
               <span id="season-pill-text"></span>
-            </span>
+            </button>
           </div>
 
           <h1 id="hero-heading" class="hero-title">Yap Poh Ming</h1>
@@ -859,6 +862,6 @@
     </div>
   </footer>
 
-  <script src="./script.js?v=5" defer></script>
+  <script src="./script.js?v=6" defer></script>
 </body>
 </html>

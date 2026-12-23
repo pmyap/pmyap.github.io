@@ -210,7 +210,66 @@
     document.body.removeChild(textarea);
   }
 
-  /* 7. Dynamic Footer Year */
+  /* 7. Two-Option Resume Menu & Generate PDF from Live Page */
+  const resumeMenus = Array.from(document.querySelectorAll('[data-resume-menu]'));
+
+  function closeAllResumeMenus() {
+    resumeMenus.forEach(function (menu) {
+      menu.classList.remove('is-open');
+      const trigger = menu.querySelector('.resume-menu-trigger');
+      if (trigger) {
+        trigger.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
+  resumeMenus.forEach(function (menu) {
+    const trigger = menu.querySelector('.resume-menu-trigger');
+    if (!trigger) return;
+
+    trigger.addEventListener('click', function (event) {
+      event.stopPropagation();
+      const willOpen = !menu.classList.contains('is-open');
+      closeAllResumeMenus();
+      if (willOpen) {
+        menu.classList.add('is-open');
+        trigger.setAttribute('aria-expanded', 'true');
+      }
+    });
+
+    menu.querySelectorAll('[role="menuitem"]').forEach(function (item) {
+      item.addEventListener('click', function () {
+        closeAllResumeMenus();
+      });
+    });
+  });
+
+  document.addEventListener('click', function (event) {
+    resumeMenus.forEach(function (menu) {
+      if (!menu.contains(event.target)) {
+        menu.classList.remove('is-open');
+        const trigger = menu.querySelector('.resume-menu-trigger');
+        if (trigger) {
+          trigger.setAttribute('aria-expanded', 'false');
+        }
+      }
+    });
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') {
+      closeAllResumeMenus();
+    }
+  });
+
+  document.querySelectorAll('[data-print-resume]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      closeAllResumeMenus();
+      window.print();
+    });
+  });
+
+  /* 8. Dynamic Footer Year */
   const yearEl = document.getElementById('current-year');
   if (yearEl) {
     yearEl.textContent = String(new Date().getFullYear());

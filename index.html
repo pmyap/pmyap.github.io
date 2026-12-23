@@ -125,18 +125,61 @@
           </p>
 
           <div class="hero-actions">
-            <a
-              href="./assets/resume.pdf"
-              class="btn btn-primary"
-              download="Yap_Poh_Ming_Resume.pdf"
-            >
-              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-              Download Resume (PDF)
-            </a>
+            <div class="resume-menu" data-resume-menu>
+              <button
+                type="button"
+                class="btn btn-primary resume-menu-trigger"
+                aria-haspopup="menu"
+                aria-expanded="false"
+                aria-controls="hero-resume-dropdown"
+              >
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="16" y1="13" x2="8" y2="13"></line>
+                  <line x1="16" y1="17" x2="8" y2="17"></line>
+                </svg>
+                <span>Resume (PDF)</span>
+                <svg class="btn-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+
+              <div class="resume-dropdown" id="hero-resume-dropdown" role="menu">
+                <a
+                  href="./assets/resume.pdf"
+                  class="resume-option"
+                  role="menuitem"
+                  download="Yap_Poh_Ming_Resume.pdf"
+                >
+                  <svg class="option-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                  </svg>
+                  <span class="option-text">
+                    <strong>Download Uploaded PDF</strong>
+                    <small>Static formatted CV (resume.pdf)</small>
+                  </span>
+                </a>
+                <button
+                  type="button"
+                  class="resume-option"
+                  role="menuitem"
+                  data-print-resume
+                >
+                  <svg class="option-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                    <rect x="6" y="14" width="12" height="8"></rect>
+                  </svg>
+                  <span class="option-text">
+                    <strong>Generate PDF from Live Page</strong>
+                    <small>Always reflects latest site updates</small>
+                  </span>
+                </button>
+              </div>
+            </div>
             <a href="#contact" class="btn btn-secondary">Get in Touch</a>
           </div>
 
@@ -726,9 +769,17 @@
                 class="social-link"
                 download="Yap_Poh_Ming_Resume.pdf"
               >
-                <span>Resume PDF</span>
-                <span class="social-handle">Download &darr;</span>
+                <span>Download Resume</span>
+                <span class="social-handle">Uploaded PDF &darr;</span>
               </a>
+              <button
+                type="button"
+                class="social-link social-link-btn"
+                data-print-resume
+              >
+                <span>Generate Web CV</span>
+                <span class="social-handle">Print / Save as PDF &rarr;</span>
+              </button>
             </div>
           </div>
 

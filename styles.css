@@ -424,31 +424,29 @@ a:hover {
 
 @keyframes gentle-sway {
   0%, 100% {
-    transform: rotate(-3.5deg);
+    transform: rotate(-2.5deg);
   }
   50% {
-    transform: rotate(3.5deg);
+    transform: rotate(2.5deg);
   }
 }
 
 @keyframes bulb-twinkle {
   0%, 100% {
-    opacity: 0.58;
-    filter: drop-shadow(0 0 2px currentColor);
+    opacity: 0.65;
   }
   50% {
     opacity: 1;
-    filter: drop-shadow(0 0 8px currentColor);
   }
 }
 
 @keyframes lamp-flicker {
   0%, 100% {
-    transform: scale(0.92);
-    opacity: 0.82;
+    transform: scale(0.95);
+    opacity: 0.86;
   }
   50% {
-    transform: scale(1.12);
+    transform: scale(1.06);
     opacity: 1;
   }
 }
@@ -456,31 +454,31 @@ a:hover {
 .decor-sway {
   transform-box: fill-box;
   transform-origin: top center;
-  animation: gentle-sway 4.4s ease-in-out infinite;
+  animation: gentle-sway 5.8s ease-in-out infinite;
 }
 
 .decor-sway-alt {
   transform-box: fill-box;
   transform-origin: top center;
-  animation: gentle-sway 5.2s ease-in-out infinite reverse;
+  animation: gentle-sway 6.8s ease-in-out infinite reverse;
 }
 
 .decor-twinkle {
-  animation: bulb-twinkle 2.4s ease-in-out infinite;
+  animation: bulb-twinkle 3.2s ease-in-out infinite;
 }
 
 .decor-twinkle-2 {
-  animation: bulb-twinkle 2.8s ease-in-out 0.8s infinite;
+  animation: bulb-twinkle 3.8s ease-in-out 1.1s infinite;
 }
 
 .decor-twinkle-3 {
-  animation: bulb-twinkle 2.1s ease-in-out 1.4s infinite;
+  animation: bulb-twinkle 3.5s ease-in-out 1.9s infinite;
 }
 
 .decor-flame {
   transform-box: fill-box;
   transform-origin: bottom center;
-  animation: lamp-flicker 1.9s ease-in-out infinite;
+  animation: lamp-flicker 2.4s ease-in-out infinite;
 }
 
 .header-inner {
@@ -1886,6 +1884,16 @@ a:hover {
   *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  .decor-sway,
+  .decor-sway-alt,
+  .decor-twinkle,
+  .decor-twinkle-2,
+  .decor-twinkle-3,
+  .decor-flame {
+    animation: none !important;
   }
 }
 

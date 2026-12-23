@@ -551,7 +551,8 @@
     let width = 0;
     let height = 0;
     let dpr = 1;
-    let frameCount = 0;
+    let lastTimestamp = 0;
+    let burstCooldown = 0;
 
     function resize() {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -780,17 +781,26 @@
       }
     }
 
-    function renderFrame(animate) {
+    function renderFrame(animate, timestamp) {
       ctx.clearRect(0, 0, width, height);
       if (activeSeason === 'none') return;
+
+      // Normalize animation speed to 60fps regardless of monitor refresh rate (60Hz / 120Hz / 144Hz / 240Hz)
+      let dt = 1;
+      if (animate && typeof timestamp === 'number') {
+        if (lastTimestamp > 0) {
+          dt = Math.min(Math.max((timestamp - lastTimestamp) / 16.667, 0.2), 2.5);
+        }
+        lastTimestamp = timestamp;
+      }
 
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
         if (animate) {
-          p.phase += p.phaseSpeed;
-          p.x += p.speedX + Math.sin(p.phase) * 0.35;
-          p.y += p.speedY;
-          p.rot += p.rotSpeed;
+          p.phase += p.phaseSpeed * dt;
+          p.x += (p.speedX + Math.sin(p.phase) * 0.35) * dt;
+          p.y += p.speedY * dt;
+          p.rot += p.rotSpeed * dt;
 
           if (p.speedY > 0 && p.y > height + 24) {
             particles[i] = createParticle(activeSeason, false);
@@ -827,10 +837,11 @@
         }
       }
 
-      // Periodic subtle celebration burst for New Year & Merdeka
+      // Periodic subtle celebration burst for New Year & Merdeka (~every 3 seconds)
       if (animate && (activeSeason === 'new-year' || activeSeason === 'merdeka')) {
-        frameCount += 1;
-        if (frameCount % 160 === 40) {
+        burstCooldown += dt;
+        if (burstCooldown >= 180) {
+          burstCooldown = 0;
           const bx = width * (0.12 + Math.random() * 0.76);
           const by = height * (0.14 + Math.random() * 0.34);
           spawnBurst(bx, by, 18);
@@ -841,12 +852,12 @@
       for (let j = bursts.length - 1; j >= 0; j--) {
         const b = bursts[j];
         if (animate) {
-          b.x += b.vx;
-          b.y += b.vy;
-          b.vy += b.gravity;
-          b.vx *= 0.985;
-          b.rot += b.rotSpeed;
-          b.alpha -= b.decay;
+          b.x += b.vx * dt;
+          b.y += b.vy * dt;
+          b.vy += b.gravity * dt;
+          b.vx *= Math.pow(0.985, dt);
+          b.rot += b.rotSpeed * dt;
+          b.alpha -= b.decay * dt;
         }
         if (b.alpha <= 0) {
           bursts.splice(j, 1);
@@ -869,8 +880,8 @@
       }
 
       if (animate && !document.hidden) {
-        rafId = window.requestAnimationFrame(function () {
-          renderFrame(true);
+        rafId = window.requestAnimationFrame(function (ts) {
+          renderFrame(true, ts);
         });
       }
     }
@@ -880,6 +891,7 @@
         window.cancelAnimationFrame(rafId);
         rafId = null;
       }
+      lastTimestamp = 0;
       bursts = [];
       ctx.clearRect(0, 0, width, height);
     }
@@ -887,14 +899,16 @@
     function start(season) {
       stop();
       activeSeason = season;
-      frameCount = 0;
+      burstCooldown = 120;
       if (season === 'none') return;
       resize();
       initParticles(season);
       if (prefersReducedMotion) {
         renderFrame(false);
       } else {
-        renderFrame(true);
+        rafId = window.requestAnimationFrame(function (ts) {
+          renderFrame(true, ts);
+        });
       }
     }
 
@@ -915,8 +929,12 @@
           window.cancelAnimationFrame(rafId);
           rafId = null;
         }
+        lastTimestamp = 0;
       } else if (activeSeason !== 'none' && !prefersReducedMotion && rafId === null) {
-        renderFrame(true);
+        lastTimestamp = 0;
+        rafId = window.requestAnimationFrame(function (ts) {
+          renderFrame(true, ts);
+        });
       }
     });
 

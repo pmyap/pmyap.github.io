@@ -458,9 +458,14 @@ a:hover {
   display: inline-flex;
 }
 
+.resume-menu-trigger {
+  white-space: nowrap;
+}
+
 .btn-chevron {
   width: 14px;
   height: 14px;
+  flex-shrink: 0;
   margin-left: 2px;
   transition: transform var(--transition);
 }
@@ -485,11 +490,15 @@ a:hover {
   gap: 2px;
 }
 
+.resume-dropdown[hidden] {
+  display: none;
+}
+
 [data-theme="dark"] .resume-dropdown {
   box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(0, 0, 0, 0.28);
 }
 
-.resume-menu.is-open .resume-dropdown {
+.resume-menu.is-open .resume-dropdown:not([hidden]) {
   display: flex;
 }
 

@@ -213,13 +213,21 @@
   /* 7. Two-Option Resume Menu & Generate PDF from Live Page */
   const resumeMenus = Array.from(document.querySelectorAll('[data-resume-menu]'));
 
+  function setMenuOpen(menu, isOpen) {
+    menu.classList.toggle('is-open', isOpen);
+    const trigger = menu.querySelector('.resume-menu-trigger');
+    const dropdown = menu.querySelector('.resume-dropdown');
+    if (trigger) {
+      trigger.setAttribute('aria-expanded', String(isOpen));
+    }
+    if (dropdown) {
+      dropdown.hidden = !isOpen;
+    }
+  }
+
   function closeAllResumeMenus() {
     resumeMenus.forEach(function (menu) {
-      menu.classList.remove('is-open');
-      const trigger = menu.querySelector('.resume-menu-trigger');
-      if (trigger) {
-        trigger.setAttribute('aria-expanded', 'false');
-      }
+      setMenuOpen(menu, false);
     });
   }
 
@@ -232,8 +240,7 @@
       const willOpen = !menu.classList.contains('is-open');
       closeAllResumeMenus();
       if (willOpen) {
-        menu.classList.add('is-open');
-        trigger.setAttribute('aria-expanded', 'true');
+        setMenuOpen(menu, true);
       }
     });
 
@@ -247,11 +254,7 @@
   document.addEventListener('click', function (event) {
     resumeMenus.forEach(function (menu) {
       if (!menu.contains(event.target)) {
-        menu.classList.remove('is-open');
-        const trigger = menu.querySelector('.resume-menu-trigger');
-        if (trigger) {
-          trigger.setAttribute('aria-expanded', 'false');
-        }
+        setMenuOpen(menu, false);
       }
     });
   });
